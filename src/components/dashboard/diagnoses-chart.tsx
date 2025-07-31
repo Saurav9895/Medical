@@ -1,18 +1,27 @@
+
 'use client';
 
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Lightbulb } from 'lucide-react';
+import { ChartContainer, ChartTooltipContent } from '@/components/ui/chart';
 
 const data = [
-  { name: 'Common Cold', total: Math.floor(Math.random() * 200) + 50 },
-  { name: 'Hypertension', total: Math.floor(Math.random() * 200) + 50 },
-  { name: 'Diabetes', total: Math.floor(Math.random() * 200) + 50 },
-  { name: 'Back Pain', total: Math.floor(Math.random() * 200) + 50 },
-  { name: 'Anxiety', total: Math.floor(Math.random() * 200) + 50 },
-  { name: 'Allergies', total: Math.floor(Math.random() * 200) + 50 },
+  { name: 'Common Cold', total: 186 },
+  { name: 'Hypertension', total: 150 },
+  { name: 'Diabetes', total: 120 },
+  { name: 'Back Pain', total: 190 },
+  { name: 'Anxiety', total: 130 },
+  { name: 'Allergies', total: 140 },
 ];
+
+const chartConfig = {
+    total: {
+      label: 'Cases',
+      color: 'hsl(var(--chart-1))',
+    },
+  };
 
 export function DiagnosesChart() {
   return (
@@ -25,52 +34,27 @@ export function DiagnosesChart() {
       </CardHeader>
       <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className="h-[300px]">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={data} layout="vertical">
-              <XAxis type="number" hide />
-              <YAxis
-                dataKey="name"
-                type="category"
-                stroke="#888888"
-                fontSize={12}
-                tickLine={false}
-                axisLine={false}
-                width={100}
-              />
-               <Tooltip
-                  cursor={{ fill: 'hsl(var(--muted))' }}
-                  content={({ active, payload }) => {
-                    if (active && payload && payload.length) {
-                      return (
-                        <div className="rounded-lg border bg-background p-2 shadow-sm">
-                          <div className="grid grid-cols-2 gap-2">
-                            <div className="flex flex-col">
-                              <span className="text-[0.70rem] uppercase text-muted-foreground">
-                                Diagnosis
-                              </span>
-                              <span className="font-bold text-muted-foreground">
-                                {payload[0].payload.name}
-                              </span>
-                            </div>
-                            <div className="flex flex-col">
-                              <span className="text-[0.70rem] uppercase text-muted-foreground">
-                                Cases
-                              </span>
-                              <span className="font-bold">
-                                {payload[0].value}
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                      )
-                    }
-
-                    return null
-                  }}
+          <ChartContainer config={chartConfig} className="w-full h-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={data} layout="vertical" accessibilityLayer>
+                <XAxis type="number" hide />
+                <YAxis
+                  dataKey="name"
+                  type="category"
+                  stroke="#888888"
+                  fontSize={12}
+                  tickLine={false}
+                  axisLine={false}
+                  width={100}
                 />
-              <Bar dataKey="total" fill="hsl(var(--chart-1))" radius={[0, 4, 4, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
+                 <Tooltip
+                    cursor={{ fill: 'hsl(var(--muted))' }}
+                    content={<ChartTooltipContent />}
+                  />
+                <Bar dataKey="total" fill="hsl(var(--chart-1))" radius={[0, 4, 4, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </ChartContainer>
         </div>
         <Alert>
           <Lightbulb className="h-4 w-4" />
